@@ -1,0 +1,194 @@
+{% extends 'sidebar.html' %}
+{% block title %} Employee Dashboard {% endblock %}
+{% load static %}
+{% block content %}
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <!-- <div class=title><h3>MY DASHBOARD</h3></div> -->
+    <div class="dashboard-header">
+        <div class="date-range">
+            <!-- <h1>Select a Date Range</h1> -->
+            <form method="POST" action="{% url 'dashboard' %}">
+                {% csrf_token %}
+                <label for="date_range">Select Date Range:</label>
+                <input type="text" id="date_range" name="date_range" placeholder="Select a date range">
+
+                <!-- <button type="submit">Show Dates</button> -->
+            </form>
+
+            {% if start_date and end_date %}
+            <h2>Selected Dates:</h2>
+            <p>{{ start_date|date:"jS F Y" }} - {{ end_date|date:"jS F Y" }}</p>
+            {% endif %}
+        </div>
+        <div class="employee-name">
+            <span>EMPLOYEE NAME </span>
+            <span class="username">{{ user.name }}</span>
+        </div>
+    </div>
+    <div class="container my-4">
+        <div style="display: flex; justify-content: space-evenly;">
+            <h3>Today All Leaves Data</h3>
+            <h3>Leaves Pending Graph</h3>
+        </div>
+        <div class="dashboard-container">
+            <!-- Chart 1 -->
+            <div class="chart-container">
+                <!-- <h3>Today All Leaves Data</h3> -->
+                <canvas id="leaveDataChart1"></canvas>
+            </div>
+
+            <!-- Chart 2 -->
+            <div class="chart-container">
+                <!-- <h3>Leaves Pending Graph</h3> -->
+                <canvas id="leaveDataChart2"></canvas>
+            </div>
+        </div>
+
+        <!-- Summary Section -->
+        <div class="summary-container">
+            <div class="summary-card working-days">
+                <div>
+                    <div class="underline"> Total WORKING DAYS</div>
+                    <div class="gap" style="padding-right: 140px;">21</div>
+                </div>
+                <img src="{% static 'images/image 2.jpg' %}" alt="Working Day">
+            </div>
+            <div class="summary-card weekly-offs">
+                <div>
+                    <div class="underline">TOTAL TASKS</div>
+                    <div class="gap" style="padding-right: 85px;">9</div>
+                </div>
+                <img src="{% static 'images/image 7.png' %}" alt="Weekly Offs">
+            </div>
+
+            <div class="summary-card timeoffs">
+                <div>
+                    <div class="underline">TOTAL LEAVES</div>
+                    <div class="gap" style="padding-right:100px;">0</div>
+                </div>
+                <img src="{% static 'images/image 5.png' %}" alt="Timeoffs">
+            </div>
+            <div class="summary-card public-holidays">
+                <div>
+                    <div class="underline">PUBLIC HOLIDAYS</div>
+                    <div class="gap" style="padding-right: 125px;">0</div>
+                </div>
+                <img src="{% static 'images/image 3.png' %}" alt="Public Holidays">
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <script>
+        // Initialize Flatpickr for Date Range Selection
+        flatpickr("#date_range", {
+            mode: "range", // Enables range selection
+            dateFormat: "Y-m-d", // Format for the dates
+        });
+
+        // Chart 1: Today All Leaves Data
+        const ctx1 = document.getElementById('leaveDataChart1').getContext('2d');
+        const leaveDataChart1 = new Chart(ctx1, {
+            type: 'bar',
+            data: {
+                labels: ['Available Days', 'Consumed Days'],
+                datasets: [
+                    {
+                        label: 'Available Days',
+                        data: [18, 0],
+                        backgroundColor: 'green',
+                        borderColor: 'darkgreen',
+                        borderWidth: 1
+                    },
+                    {
+                        label: 'Consumed Days',
+                        data: [0, 5],
+                        backgroundColor: 'orange',
+                        borderColor: 'darkorange',
+                        borderWidth: 1
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        title: {
+                            display: true,
+                            text: 'Days'
+                        }
+                    },
+                    x: {
+                        title: {
+                            display: true,
+                            text: 'Leaves'
+                        }
+                    }
+                }
+            }
+        });
+
+
+        // Chart 2: Leaves Pending
+        const ctx2 = document.getElementById('leaveDataChart2').getContext('2d');
+        const leaveDataChart2 = new Chart(ctx2, {
+            type: 'bar',
+            data: {
+                labels: ['SL', 'CL', 'ALL', 'EL'],
+                datasets: [
+                    {
+                        label: 'SICK LEAVES',
+                        data: [21, 0, 0, 0],
+                        backgroundColor: 'rgb(113, 114, 113)',
+                        borderColor: 'darkgray',
+                        borderWidth: 1
+                    },
+                    {
+                        label: 'ALL LEAVES',
+                        data: [0, 0, 5, 0],
+                        backgroundColor: 'rgb(206, 205, 202)',
+                        borderColor: 'darkgray',
+                        borderWidth: 1
+                    },
+                    {
+                        label: 'CASUAL LEAVES',
+                        data: [0, 5, 0, 0],
+                        backgroundColor: 'rgb(1, 1, 75)',
+                        borderColor: 'darkgray',
+                        borderWidth: 1
+                    },
+                    {
+                        label: 'EARNED LEAVES',
+                        data: [0, 0, 0, 4],
+                        backgroundColor: 'blue',
+                        borderColor: 'darkgray',
+                        borderWidth: 1
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        title: {
+                            display: true,
+                            text: 'Days'
+                        }
+                    },
+                    x: {
+                        title: {
+                            display: true,
+                            text: 'Leaves Types'
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+{% endblock %}
+
+

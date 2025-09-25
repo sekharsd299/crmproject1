@@ -1,0 +1,103 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+}
+
+body {
+    background-color: #fff5f5;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.title {
+    font-size: 18px;
+    font-weight: 600;
+    color: #1a1a1a;
+}
+
+.total-departments {
+    color: #666;
+    font-size: 14px;
+    margin-top: 4px;
+}
+
+.add-dept-btn {
+    background-color: #3b3f5c;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+}
+
+.add-dept-btn img {
+    width: 16px;
+    height: 16px;
+}
+
+.dept-table {
+    width: 100%;
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.dept-table th {
+    background: #3b3f5c;
+    color: white;
+    text-align: left;
+    padding: 12px 20px;
+    font-weight: 500;
+    font-size: 14px;
+}
+
+.dept-table td {
+    padding: 12px 20px;
+    border-bottom: 1px solid #f0f0f0;
+    color: #444;
+    font-size: 14px;
+}
+
+.dept-id {
+    font-family: monospace;
+    color: #666;
+}
+
+.action-icons {
+    display: flex;
+    gap: 10px;
+}
+
+.action-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #3b3f5c;
+    font-size: 16px;
+}
+
+.action-btn:hover {
+    color: #2196f3;
+}
+
+.delete-btn:hover {
+    color: #f44336;
+}

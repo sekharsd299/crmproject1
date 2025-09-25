@@ -1,0 +1,79 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f9f1f1;
+    margin: 0;
+    padding: 20px;
+}
+.tabs {
+    display: flex;
+    justify-content: center;
+    margin: 20px 0;
+}
+.tabs button {
+    padding: 10px 20px;
+    border: none;
+    background-color: #3c5b9b;
+    color: white;
+    margin: 0 5px;
+    cursor: pointer;
+    border-radius: 5px;
+}
+.tabs button.active {
+    background-color: #021f46;
+}
+.content {
+    display: none;
+    padding: 2px;
+}
+.content.active {
+    display: block;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+}
+table th, table td {
+    border: 1px solid #ccc;
+    padding: 10px;
+    text-align: left;
+}
+table th {
+    background-color: #3c5b9b;
+    color: white;
+}
+#select-all-checkbox {
+    margin-right: 10px;
+}
+#bulk-actions {
+    margin-bottom: 15px;
+}
+.search-container {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+}
+
+.search-container input,
+.search-container button {
+    margin-right: 1rem;
+}
+
+.tool-buttons {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+.tool-buttons button {
+    margin-left: 0.5rem;
+    background-color:  #3c5b9b;
+    border-radius: 12%;
+}
+.tool-buttons-button-button{
+    background-color: #15f020;
+}
+
+
+

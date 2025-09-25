@@ -1,0 +1,163 @@
+{% extends 'sidebar.html' %}
+{% block title %}ADD EMPLOYEE{% endblock %}
+{% block content %}
+{% load static %}
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'css/department.css' %}">
+<script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+
+<div class="container">
+    <div class="header">
+        <div>
+            <h1 class="title">DEPARTMENT</h1>
+            <span class="total-departments">Total Departments: {{ departments|length }}</span>
+        </div>
+        <button class="add-dept-btn">
+            <span>＋</span>
+            Add Department
+        </button>
+    </div>
+    
+    <table class="dept-table">
+        <thead>
+            <tr>
+                <th>SL.NO</th>
+                <th>DEPARTMENT ID</th>
+                <th>DEPARTMENT NAME</th>
+                <th>ACTIONS</th>
+            </tr>
+        </thead>
+        <tbody id="deptTableBody">
+            <!-- Data will be loaded dynamically -->
+        </tbody>
+    </table>
+</div>
+
+<script>
+    
+let departments = {{ departments|safe }};
+
+function renderDepartments() {
+    const tableBody = document.getElementById('deptTableBody');
+    tableBody.innerHTML = '';
+
+    departments.forEach((dept, index) => {
+        const row = document.createElement('tr');
+        row.innerHTML = `
+            <td>${String(index + 1).padStart(3, '0')}</td>
+            <td class="dept-id">${dept.id}</td>
+            <td>${dept.name}</td>
+            <td>
+                <div class="action-icons">
+                    <button class="action-btn edit-btn" onclick="editDepartment('${dept.id}')">✎</button>
+                    <button class="action-btn delete-btn" onclick="deleteDepartment('${dept.id}')">🗑</button>
+                </div>
+            </td>
+        `;
+        tableBody.appendChild(row);
+    });
+    updateTotalCount();
+}
+
+// Function to handle edit
+function editDepartment(id) {
+    const dept = departments.find(d => d.id === id);
+    const newName = prompt("Enter new department name:", dept.name);
+    
+    if (newName && newName !== dept.name) {
+        fetch('/department/', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRFToken': document.querySelector('[name=csrfmiddlewaretoken]').value
+            },
+            body: JSON.stringify({
+                action: 'edit',
+                id: id,
+                name: newName
+            })
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                dept.name = newName;
+                renderDepartments();
+            } else {
+                alert('Error updating department');
+            }
+        });
+    }
+}
+
+// Function to handle delete
+function deleteDepartment(id) {
+    if (confirm('Are you sure you want to delete this department?')) {
+        fetch('/department/', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRFToken': document.querySelector('[name=csrfmiddlewaretoken]').value
+            },
+            body: JSON.stringify({
+                action: 'delete',
+                id: id
+            })
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                departments = departments.filter(d => d.id !== id);
+                renderDepartments();
+            } else {
+                alert('Error deleting department');
+            }
+        });
+    }
+}
+
+// Function to add department
+document.querySelector('.add-dept-btn').addEventListener('click', () => {
+    const name = prompt("Enter Department Name:");
+    if (name) {
+        const id = Math.random().toString(36).substr(2, 10).toUpperCase();
+        
+        fetch('/department/', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRFToken': document.querySelector('[name=csrfmiddlewaretoken]').value
+            },
+            body: JSON.stringify({
+                action: 'add',
+                id: id,
+                name: name
+            })
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                departments.push(data.department);
+                renderDepartments();
+            } else {
+                alert('Error adding department');
+            }
+        });
+    }
+});
+
+// Function to update total count
+function updateTotalCount() {
+    const totalElement = document.querySelector('.total-departments');
+    totalElement.textContent = `Total Departments: ${String(departments.length).padStart(2, '0')}`;
+}
+
+// Initial render
+document.addEventListener('DOMContentLoaded', () => {
+    renderDepartments();
+});
+</script>
+
+{% csrf_token %}
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/js/bootstrap.bundle.min.js"></script>
+{% endblock %}

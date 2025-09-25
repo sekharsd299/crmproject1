@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/login.css' %}">
+</head>
+<body>
+    <div class="login-container">
+        <h2>ADMIN LOGIN</h2>
+        <!-- Update action to point to the login view -->
+        <form action="{% url 'login' %}" method="POST">
+            {% csrf_token %}            
+            <!-- Use email type for username field for better validation -->
+            <input type="email" name="username" placeholder="Email" required>
+            <input type="password" name="password" placeholder="Password" required>
+
+            <div class="button-group">
+                <button type="button" onclick="window.location.href='/'">HOME</button>
+                <button type="submit">LOGIN</button>
+            </div>
+        </form>
+        <a href="#">Forgot Password?</a>
+    </div>
+</body>
+</html>

@@ -1,0 +1,649 @@
+{% extends 'sidebar.html' %}
+{% block title %}ADD EMPLOYEE{% endblock %}
+{% block content %}
+{% load static %}
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'css/addemployee.css' %}">
+<script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+
+<div class="container py-5">
+    <form method="post" enctype="multipart/form-data" id="multiTabForm">
+        {% csrf_token %}
+        <h3>ADD EMPLOYEE</h3>
+        <!-- Navigation Tabs -->
+        <ul class="nav nav-tabs mb-4" id="formTabs" role="tablist">
+            <li class="nav-item">
+                <button class="nav-link active" id="emp-info-tab" data-bs-toggle="tab" data-bs-target="#emp-info" type="button" role="tab">
+                    EMP INFO
+                </button>
+            </li>
+            <li class="nav-item">
+                <button class="nav-link" id="emp-official-info-tab" data-bs-toggle="tab" data-bs-target="#emp-official-info" type="button" role="tab">
+                    EMP OFFICIAL INFO
+                </button>
+            </li>
+            <li class="nav-item">
+                <button class="nav-link" id="personal-info-tab" data-bs-toggle="tab" data-bs-target="#personal-info" type="button" role="tab">
+                    PERSONAL INFO
+                </button>
+            </li>
+            <li class="nav-item">
+                <button class="nav-link" id="dates-tab" data-bs-toggle="tab" data-bs-target="#dates" type="button" role="tab">
+                    DATES
+                </button>
+            </li>
+            <li class="nav-item">
+                <button class="nav-link" id="payroll-tab" data-bs-toggle="tab" data-bs-target="#payroll" type="button" role="tab">
+                    PAYROLL
+                </button>
+            </li>
+            <li class="nav-item">
+                <button class="nav-link" id="leaves-tab" data-bs-toggle="tab" data-bs-target="#leaves" type="button" role="tab">
+                    LEAVES
+                </button>
+            </li>
+        </ul>
+
+        <!-- Tab Content -->
+        <div class="tab-content" id="formTabsContent">
+            <!-- Employee Info Tab -->
+            <div class="tab-pane fade show active" id="emp-info" role="tabpanel">
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label for="firstName" class="form-label">First Name</label>
+                        <input type="text" class="form-control" id="firstName" placeholder="Enter first name" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="lastName" class="form-label">Last Name</label>
+                        <input type="text" class="form-control" id="lastName" placeholder="Enter last name" required>
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label for="email" class="form-label">Email Address</label>
+                        <input type="email" class="form-control" id="email" placeholder="Enter email" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="password" class="form-label">Password</label>
+                        <input type="password" class="form-control" id="password" placeholder="Enter password" required>
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label for="designation" class="form-label">Designation</label>
+                        <select class="form-select" id="designation">
+                            <option value="admin">Admin</option>
+                            <option value="manager">Manager</option>
+                            <option value="employee">Employee</option>
+                        </select>
+                    </div>
+                    <div class="col-md-6 d-flex align-items-end">
+                        <button type="button" class="btn btn-secondary" id="generatePassword">
+                            Generate Password
+                        </button>
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-6"></div>
+                    <div class="col-md-6">
+                        <div class="form-check form-switch">
+                            <input class="form-check-input" type="checkbox" id="passwordChange">
+                            <label class="form-check-label" for="passwordChange">Password Change</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <button type="button" class="btn btn-primary save-next" data-next="#emp-official-info-tab">
+                    Save and Next
+                </button>
+            </div>
+
+            <!-- Employee Official Info Tab -->
+            <div class="tab-pane fade" id="emp-official-info" role="tabpanel">
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label for="employeeCode" class="form-label">Employee Code</label>
+                        <input type="text" class="form-control" id="employeeCode" placeholder="Enter employee code">
+                    </div>
+                    <div class="col-md-6">
+                        <label for="jobTitle" class="form-label">Job Title</label>
+                        <input type="text" class="form-control" id="jobTitle" placeholder="Enter job title">
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label for="employeeType" class="form-label">Employee Type</label>
+                        <select class="form-select" id="employeeType">
+                            <option value="Permanent">Permanent</option>
+                            <option value="contractual">Contractual</option>
+                        </select>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="department" class="form-label">Department</label>
+                        <!-- <select class="form-select" id="department">
+                            <option value="select">Select</option>
+                            <option value="IT">Information Technology (IT)</option>
+                            <option value="non-IT">Non-IT</option>
+                            <option value="telecaller">Telecaller</option>
+                        </select> -->
+                        <select name="department"class="form-select"  id="department">
+                            <option value="">Select Department</option>
+                            {% for department in departments %}
+                                <option value="{{ department.name }}">{{ department.name }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label for="employeeManager" class="form-label">Employee Manager</label>
+                        <select class="form-select" id="employeeManager">
+                            <option value="manager1">Manager1</option>
+                            <option value="manager2">Manager2</option>
+                            <option value="manager3">Manager3</option>
+                        </select>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="location" class="form-label">Location</label>
+                        <select class="form-select" id="location">
+                            <option value="on-site">On-site</option>
+                            <option value="off-site">Off-site</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <label for="assignedshifts" class="form-label">ASSIGNED SHIFTS</label>
+                    <select class="form-select" id="assignedshifts">
+                        <option value="select">Select</option>
+                        {% for shift in shifts %}
+                                <option value="{{ shift.name }}">{{ shift.name }}</option>
+                            {% endfor %}
+                    </select>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-12">
+                        <div class="d-flex justify-content-between">
+                            <div class="form-check">
+                                <input type="checkbox" class="form-check-input" id="notificationOwn">
+                                <label class="form-check-label" for="notificationOwn">Notification To Own</label>
+                            </div>
+                            <div class="form-check">
+                                <input type="checkbox" class="form-check-input" id="notificationManager">
+                                <label class="form-check-label" for="notificationManager">Notification To Manager</label>
+                            </div>
+                            <div class="form-check">
+                                <input type="checkbox" class="form-check-input" id="notificationAdmin">
+                                <label class="form-check-label" for="notificationAdmin">Notification To Admin</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="button" class="btn btn-primary save-next" data-next="#personal-info-tab">
+                    Save and Next
+                </button>
+            </div>
+
+            <!-- Personal Info Tab -->
+            <div class="tab-pane fade" id="personal-info" role="tabpanel">
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label for="address1" class="form-label">Address 1</label>
+                        <input type="text" class="form-control" id="address1" placeholder="Enter Address 1">
+                    </div>
+                    <div class="col-md-6">
+                        <label for="address2" class="form-label">Address 2</label>
+                        <input type="text" class="form-control" id="address2" placeholder="Enter Address 2">
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label for="country" class="form-label">Country</label>
+                        <select class="form-select" id="country">
+                            <option value="">Select Country</option>
+                            <option value="usa">United States</option>
+                            <option value="india">India</option>
+                            <option value="uk">United Kingdom</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="state" class="form-label">State</label>
+                        <select class="form-select" id="state">
+                            <option value="">Select State</option>
+                            <option value="AP">Andhra Pradesh</option>
+                            <option value="TG">Telangana</option>
+                            <option value="KA">Karnataka</option>
+                            <option value="TN">Tamil Nadu</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label for="city" class="form-label">City</label>
+                        <input type="text" class="form-control" id="city" placeholder="Enter City">
+                    </div>
+                    <div class="col-md-6">
+                        <label for="zip" class="form-label">Zip Code</label>
+                        <input type="text" class="form-control" id="zip" placeholder="Enter Zip Code">
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label for="mobile" class="form-label">Mobile Number</label>
+                        <input type="text" class="form-control" id="mobile" placeholder="Enter Mobile Number">
+                    </div>
+                    <div class="col-md-6">
+                        <label for="emergencyContact" class="form-label">Emergency Contact Number</label>
+                        <input type="text" class="form-control" id="emergencyContact" placeholder="Enter Emergency Contact Number">
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label for="gender" class="form-label">Gender</label>
+                        <select class="form-select" id="gender">
+                            <option value="">Select Gender</option>
+                            <option value="male">Male</option>
+                            <option value="female">Female</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button type="button" class="btn btn-primary save-next" data-next="#dates-tab">
+                    Save and Next
+                </button>
+            </div>
+
+            <!-- Dates Tab -->
+            <div class="tab-pane fade" id="dates" role="tabpanel">
+                <div class="row d-flex justify-content-around" style="padding-top: 70px;">
+                    <div class="col-md-5 border border-dark rounded p-3">
+                        <div class="form-group mb-3">
+                            <label for="joinDate">Join Date</label>
+                            <input type="date" id="joinDate" class="form-control">
+                        </div>
+                        <div class="form-group mb-3">
+                            <label for="terminationDate">Termination Date</label>
+                            <input type="date" id="terminationDate" class="form-control">
+                        </div>
+                        <div class="form-group mb-3">
+                            <label for="dob">Date of Birth</label>
+                            <input type="date" id="dob" class="form-control">
+                        </div>
+                    </div>
+
+                    <div class="col-md-5 border border-dark rounded p-3">
+                        <div class="signature-box">
+                            <div class="avatar">
+                                <img id="signature-preview" src="#" alt="Profile Avatar" style="display:none; width: 100px; height: auto;">
+                                <button class="upload-btn" onclick="document.getElementById('signature').click();">
+                                    <i class="bi bi-upload"></i>
+                                </button>
+                            </div>
+                            <div class="text-center mb-3">
+                                <label for="signature">Electronic Signature</label>
+                                <input type="file" id="signature" accept="image/*" style="display:none;" onchange="previewSignature(event)">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="language">Employee Language</label>
+                            <input type="text" id="language" class="form-control" placeholder="Enter language">
+                        </div>
+                    </div>
+                </div>
+
+                <button type="button" class="btn btn-primary save-next mt-3" data-next="#payroll-tab">
+                    Save and Next
+                </button>
+            </div>
+
+            <!-- Payroll Tab -->
+            <div class="tab-pane fade" id="payroll" role="tabpanel">
+                <div class="row mb-3" style="padding-top: 65px;">
+                    <div class="col-md-6">
+                        <label for="basic">Basic</label>
+                        <input type="text" id="basic" class="form-control" placeholder="Basic">
+                    </div>
+                    <div class="col-md-6">
+                        <label for="uanNumber">UAN Number</label>
+                        <input type="text" id="uanNumber" class="form-control" placeholder="UAN Number">
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label for="hra">HRA</label>
+                        <input type="text" id="hra" class="form-control" placeholder="HRA">
+                    </div>
+                    <div class="col-md-6">
+                        <label for="bankName">Bank Name</label>
+                        <input type="text" id="bankName" class="form-control" placeholder="Bank Name">
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label for="companyAllowance">Company Allowance</label>
+                        <input type="text" id="companyAllowance" class="form-control" placeholder="Company Allowance">
+                    </div>
+                    <div class="col-md-6">
+                        <label for="accountNumber">Account Number</label>
+                        <input type="text" id="accountNumber" class="form-control" placeholder="Account Number">
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label for="medicalAllowance">Medical Allowance</label>
+                        <input type="text" id="medicalAllowance" class="form-control" placeholder="Medical Allowance">
+                    </div>
+                    <div class="col-md-6">
+                        <label for="esiNumber">ESI Number</label>
+                        <input type="text" id="esiNumber" class="form-control" placeholder="ESI Number">
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label for="otherAllowance">Other Allowance</label>
+                        <input type="text" id="otherAllowance" class="form-control" placeholder="Other Allowance">
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label for="bonus">Bonus (optional)</label>
+                        <input type="text" id="bonus" class="form-control" placeholder="Optional">
+                    </div>
+                </div>
+
+                <button type="button" class="btn btn-primary save-next" data-next="#leaves-tab">
+                    Save and Next
+                </button>
+            </div>
+
+            <!-- Leaves Tab -->
+            <div class="tab-pane fade" id="leaves" role="tabpanel">
+                <!-- Leave Form Section -->
+                <div class="row mb-4" style="padding-top: 60px;">
+                    <div class="col-md-12">
+                        <div class="row mb-3">
+                            <div class="col-md-4">
+                                <label for="leaveName" class="form-label">Leave Name</label>
+                                <select class="form-select" id="leaveName">
+                                    <option value="">Select leave type</option>
+                                    <option value="Annual">Annual Leave</option>
+                                    <option value="Sick">Sick Leave</option>
+                                    <option value="Personal">Personal Leave</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <label for="shortCode" class="form-label">Short Code</label>
+                                <select class="form-select" id="shortCode">
+                                    <option value="">Select code</option>
+                                    <option value="AL">AL</option>
+                                    <option value="SL">SL</option>
+                                    <option value="PL">PL</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <label for="numLeaves" class="form-label">Number of Leaves</label>
+                                <input type="number" class="form-control" id="numLeaves" min="0" value="0">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-12">
+                                <button type="button" class="btn btn-primary d-flex align-items-center gap-2" onclick="addLeave()">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M12 5v14m-7-7h14"/>
+                                    </svg>
+                                    Add Leave
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Leave Table Section -->
+                <div class="row">
+                    <div class="col-12">
+                        <div class="table-responsive">
+                            <table class="table table-bordered">
+                                <thead class="table-dark">
+                                    <tr>
+                                        <th>LEAVE NAME</th>
+                                        <th>SHORT CODE</th>
+                                        <th>NO.OF LEAVES</th>
+                                        <th>ACTIONS</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="leaveTable"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Navigation Button -->
+                <div class="row mt-4">
+                    <div class="col-12 d-flex justify-content-end">
+                        <button type="button" class="btn btn-primary d-flex align-items-center gap-2" id="submitForm">
+                            Submit
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M5 12h14m-7-7l7 7-7 7"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+
+<!-- Scripts -->
+<script>
+    function addLeave() {
+        const leaveName = document.getElementById('leaveName').value;
+        const shortCode = document.getElementById('shortCode').value;
+        const numLeaves = document.getElementById('numLeaves').value;
+        
+        if (!leaveName || !shortCode || !numLeaves) {
+            alert('Please fill in all fields');
+            return;
+        }
+        
+        const table = document.getElementById('leaveTable');
+        const row = table.insertRow();
+        
+        row.innerHTML = `
+            <td>${leaveName}</td>
+            <td>${shortCode}</td>
+            <td>${numLeaves}</td>
+            <td>
+                <button type="button" class="btn btn-delete" onclick="this.closest('tr').remove()">
+                    Delete
+                </button>
+            </td>
+        `;
+        
+        // Reset form
+        document.getElementById('leaveName').value = '';
+        document.getElementById('shortCode').value = '';
+        document.getElementById('numLeaves').value = '0';
+    }
+
+    document.getElementById('submitForm').addEventListener('click', function() {
+        alert('Employee submitted successfully!');
+    });
+
+    $(document).ready(function() {
+        // Handle "Save and Next" button clicks
+        $('.save-next').on('click', function() {
+            var nextTabId = $(this).data('next');
+            $(nextTabId).trigger('click');
+        });
+
+        // Handle form submission
+        $('#multiTabForm').on('submit', function(e) {
+            e.preventDefault();
+            var formData = new FormData(this);
+
+            $.ajax({
+                url: 'submit_form.php',
+                type: 'POST',
+                data: formData,
+                contentType: false,
+                processData: false,
+                success: function(response) {
+                    alert('Form submitted successfully!');
+                    console.log(response);
+                },
+                error: function(xhr, status, error) {
+                    alert('Submission failed. Please try again.');
+                    console.error(error);
+                }
+            });
+        });
+    });
+
+    // Function to preview uploaded signature image
+    function previewSignature(event) {
+        const file = event.target.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const preview = document.getElementById('signature-preview');
+                preview.src = e.target.result;
+                preview.style.display = 'block';
+            };
+            reader.readAsDataURL(file);
+        }
+    }
+
+
+    // Update the JavaScript code in your template
+document.getElementById('submitForm').addEventListener('click', function(e) {
+    e.preventDefault();
+    
+    // Collect form data from all tabs
+    const formData = new FormData();
+    
+    // Employee Info
+    formData.append('first_name', document.getElementById('firstName').value);
+    formData.append('last_name', document.getElementById('lastName').value);
+    formData.append('email', document.getElementById('email').value);
+    formData.append('password', document.getElementById('password').value);
+    formData.append('designation', document.getElementById('designation').value);
+
+    // Employee Official Info
+    formData.append('employee_code', document.getElementById('employeeCode').value);
+    formData.append('job_title', document.getElementById('jobTitle').value);
+    formData.append('employee_type', document.getElementById('employeeType').value);
+    formData.append('department', document.getElementById('department').value);
+    formData.append('location', document.getElementById('location').value);
+    formData.append('assignedshifts', document.getElementById('assignedshifts').value);
+    formData.append('notification_to_own', document.getElementById('notificationOwn').checked);
+    formData.append('notification_to_manager', document.getElementById('notificationManager').checked);
+    formData.append('notification_to_admin', document.getElementById('notificationAdmin').checked);
+
+    // Personal Info
+    formData.append('address1', document.getElementById('address1').value);
+    formData.append('address2', document.getElementById('address2').value);
+    formData.append('country', document.getElementById('country').value);
+    formData.append('state', document.getElementById('state').value);
+    formData.append('city', document.getElementById('city').value);
+    formData.append('zip_code', document.getElementById('zip').value);
+    formData.append('mobile_number', document.getElementById('mobile').value);
+    formData.append('emergency_contact', document.getElementById('emergencyContact').value);
+    formData.append('gender', document.getElementById('gender').value);
+
+    // Dates
+    formData.append('join_date', document.getElementById('joinDate').value);
+    formData.append('termination_date', document.getElementById('terminationDate').value);
+    formData.append('date_of_birth', document.getElementById('dob').value);
+    formData.append('employee_language', document.getElementById('language').value);
+
+    // Handle signature file
+    const signatureInput = document.getElementById('signature');
+    if (signatureInput.files.length > 0) {
+        formData.append('electronic_signature', signatureInput.files[0]);
+    }
+
+    // Payroll
+    formData.append('basic_salary', document.getElementById('basic').value);
+    formData.append('hra', document.getElementById('hra').value);
+    formData.append('conveyance_allowance', document.getElementById('companyAllowance').value);
+    formData.append('medical_allowance', document.getElementById('medicalAllowance').value);
+    formData.append('other_allowance', document.getElementById('otherAllowance').value);
+    formData.append('bonus', document.getElementById('bonus').value);
+    formData.append('uan_number', document.getElementById('uanNumber').value);
+    formData.append('bank_name', document.getElementById('bankName').value);
+    formData.append('account_number', document.getElementById('accountNumber').value);
+    formData.append('esi_number', document.getElementById('esiNumber').value);
+
+    // Collect leave data from table
+    const leaveTable = document.getElementById('leaveTable');
+    const leaves = [];
+    for (let i = 0; i < leaveTable.rows.length; i++) {
+        leaves.push({
+            leave_name: leaveTable.rows[i].cells[0].textContent,
+            short_code: leaveTable.rows[i].cells[1].textContent,
+            number_of_leaves: leaveTable.rows[i].cells[2].textContent
+        });
+    }
+    formData.append('leaves', JSON.stringify(leaves));
+
+    // Add CSRF token
+    const csrfToken = document.querySelector('[name=csrfmiddlewaretoken]').value;
+    formData.append('csrfmiddlewaretoken', csrfToken);
+
+
+
+
+fetch('/add_employee/', {
+    method: 'POST',
+    body: formData,
+    headers: {
+        'X-CSRFToken': csrfToken,
+    },
+    credentials: 'same-origin'
+})
+.then(response => response.json())
+.then(data => {
+    if (data.success) {
+        alert('Employee added successfully!');
+        window.location.reload();
+    } else {
+        // Handle token-related errors
+        if (data.error && (
+            data.error.includes('token') || 
+            data.error.includes('authentication')
+        )) {
+            alert('Authentication error. Please login again.');
+            window.location.href = '/login/';  // Redirect to login page
+        } else {
+            alert('Error: ' + (data.error || 'Failed to save employee data'));
+        }
+    }
+})
+.catch(error => {
+    console.error('Error:', error);
+    alert('Failed to submit form. Please try again.');
+});
+});
+
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/js/bootstrap.bundle.min.js"></script>
+{% endblock %}
